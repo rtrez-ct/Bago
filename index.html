@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HeroFit Tracker</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark sticky-top">
+  <div class="container-fluid d-flex align-items-center">
+    <span class="navbar-brand mb-0 h1">HeroFit Tracker</span>
+    <div class="ms-auto d-flex align-items-center">
+      <button id="btn-prev" class="btn btn-sm btn-outline-light me-1">◀</button>
+      <button id="btn-calendar" class="btn btn-sm btn-outline-light me-1">📅 Calendar</button>
+      <button id="btn-today" class="btn btn-sm btn-outline-light me-1">📅 Today</button>
+      <button id="btn-next" class="btn btn-sm btn-outline-light">▶</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-3">
+  <div id="calendar-view" class="card mb-3" style="display:none;"><div class="card-body">
+    <div id="cal-header" class="d-flex justify-content-between align-items-center mb-2">
+      <button id="cal-prev" class="btn btn-sm btn-outline-secondary">◀</button>
+      <h5 id="cal-month" class="mb-0"></h5>
+      <button id="cal-next" class="btn btn-sm btn-outline-secondary">▶</button>
+    </div>
+    <div id="calendar" class="calendar"></div>
+    <div class="small text-center mt-2"><span class="dot legend-green"></span> calories+workout • <span class="dot legend-yellow"></span> calories ok only • <span class="dot legend-red"></span> calories exceeded</div>
+  </div></div>
+
+  <div class="tab-content" id="main-content">
+    <div id="today" class="card mb-3"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">Date: <span id="today-date"></span></h5>
+      </div>
+
+      <div class="row g-2 text-center mb-3">
+        <div class="col-4"><div class="stat-box p-2">
+          <div class="stat-label">Calories</div>
+          <div class="stat-value" id="stat-cal">0</div>
+          <div class="progress mt-2"><div id="cal-progress" class="progress-bar" style="width:0%">0%</div></div>
+          <div id="cal-warning" class="small mt-1"></div>
+          <div class="mt-2">Goal: <input id="target-cal-display" type="number" style="width:80px" /></div>
+        </div></div>
+        <div class="col-4"><div class="stat-box p-2"><div class="stat-label">Protein (g)</div><div class="stat-value" id="stat-pro">0</div></div></div>
+        <div class="col-4"><div class="stat-box p-2"><div class="stat-label">Workouts</div><div class="stat-value" id="stat-wo">0</div></div></div>
+      </div>
+
+      <h6>Quick Add (Foods)</h6>
+      <div id="quick-foods" class="d-grid gap-2 mb-2"></div>
+      <div class="mb-2">
+        <select id="meal-type" class="form-select mb-2"><option>Snack</option><option>Lunch</option><option>Dinner</option></select>
+        <button id="add-custom" class="btn btn-primary w-100">+ Add Custom Food</button>
+      </div>
+
+      <hr><h6>Today's Meals</h6><ul id="today-meals" class="list-group"></ul>
+
+      <hr><h6>Today's Workout</h6><div id="today-workout"></div>
+      <div id="quick-workouts" class="d-grid gap-2 mb-2"></div>
+      <button id="add-workout" class="btn btn-outline-primary w-100">+ Log custom workout</button>
+      <ul id="today-workouts" class="list-group mt-2"></ul>
+    </div></div>
+
+    <div id="meals" class="card mb-3" style="display:none;"><div class="card-body"><h5>Meals History</h5><div id="meals-history"></div></div></div>
+
+    <div id="workouts" class="card mb-3" style="display:none;"><div class="card-body"><h5>Workouts History</h5><div id="workouts-history"></div></div></div>
+
+    <div id="progress" class="card mb-3" style="display:none;"><div class="card-body">
+      <h5>Progress</h5>
+      <div class="row g-2 mb-2">
+        <div class="col-6"><label>Weight (kg)</label><input id="weight-input" class="form-control" type="number" step="0.1"></div>
+        <div class="col-6"><label>Waist (cm)</label><input id="waist-input" class="form-control" type="number" step="0.1"></div>
+      </div>
+      <button id="save-progress" class="btn btn-primary">Save Progress</button>
+      <hr><h6>Weight Chart</h6><canvas id="weightChart" height="140"></canvas>
+      <div class="mt-2"><label>Target Weight (kg)</label><div class="input-group mb-2"><input id="weight-target" class="form-control" type="number" step="0.1"><button id="save-weight-target" class="btn btn-outline-secondary">Set Target</button></div>
+      <div class="progress"><div id="weight-progress" class="progress-bar" style="width:0%">0%</div></div></div>
+      <hr><h6>Progress Log</h6><ul id="progress-log" class="list-group"></ul>
+    </div></div>
+
+    <div id="settings" class="card mb-3" style="display:none;"><div class="card-body">
+      <h5>Settings</h5>
+      <div class="row g-2 mb-2">
+        <div class="col-6"><label>Daily Calorie Target</label><input id="target-cal" class="form-control" type="number" value="1900"></div>
+        <div class="col-6"><label>Protein Target (g)</label><input id="target-pro" class="form-control" type="number" value="160"></div>
+      </div>
+      <div class="d-grid gap-2"><button id="save-settings" class="btn btn-outline-secondary">Save Targets</button>
+      <button id="export-data" class="btn btn-outline-success">Export Data</button>
+      <input id="import-file" type="file" accept="application/json" style="display:none;">
+      <button id="import-data" class="btn btn-outline-primary">Import Data</button>
+      <button id="reset-app" class="btn btn-outline-danger">Reset App</button></div>
+      <p class="mt-2 small text-muted">Install: Share ▸ Add to Home Screen.</p>
+    </div></div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

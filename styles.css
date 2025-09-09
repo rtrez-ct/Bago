@@ -1,0 +1,12 @@
+
+body { -webkit-tap-highlight-color: transparent; }
+.stat-box { background:#fff; border-radius:.5rem; padding:.5rem; }
+.stat-label { font-size:.8rem; color:#666; }
+.stat-value { font-size:1.2rem; font-weight:700; }
+.calendar { display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; }
+.cal-day { border-radius:6px; padding:6px; min-height:60px; background:#fff; position:relative; }
+.cal-day .date-num { font-weight:700; }
+.cal-day .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-top:6px; }
+.legend-green{background:#28a745;} .legend-yellow{background:#ffc107;} .legend-red{background:#dc3545;}
+.cal-day .weight { position:absolute; bottom:4px; right:6px; font-size:11px; color:#666; }
+.today-highlight { box-shadow: 0 0 0 2px rgba(10,116,218,0.25) inset; border:2px solid rgba(10,116,218,0.4); }
